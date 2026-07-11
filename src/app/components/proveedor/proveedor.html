@@ -1,0 +1,113 @@
+<div class="container py-5">
+  <div class="row mb-5 align-items-center">
+    <div class="col-md-8 text-center text-md-start">
+      <h1 class="fw-black tracking-tight text-dark mb-1 display-6">CRUD de Proveedores</h1>
+      <p class="text-secondary small mb-0">
+        Desarrollo de Aplicaciones Web Avanzado <span class="text-muted">| Angular + ASP.NET Core Web API</span>
+      </p>
+    </div>
+    <div class="col-md-4 text-center text-md-end mt-3 mt-md-0">
+      <span class="badge bg-light text-dark border px-3 py-2 fs-6 fw-normal rounded-pill">
+        Total: {{ proveedores.length }}
+      </span>
+    </div>
+  </div>
+
+  <div *ngIf="successMessage" class="alert alert-solid alert-success border-0 rounded-4 shadow-sm mb-4 d-flex align-items-center justify-content-between p-3">
+    <span><i class="bi bi-check-circle-fill me-2"></i><strong>¡Operación Exitosa!</strong> {{ successMessage }}</span>
+    <button type="button" class="btn-close btn-close-white" (click)="successMessage=''" aria-label="Close"></button>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-solid alert-danger border-0 rounded-4 shadow-sm mb-4 d-flex align-items-center justify-content-between p-3">
+    <span><i class="bi bi-exclamation-triangle-fill me-2"></i><strong>¡Atención!</strong> {{ errorMessage }}</span>
+    <button type="button" class="btn-close btn-close-white" (click)="errorMessage=''" aria-label="Close"></button>
+  </div>
+
+  <div class="row g-5">
+    <div class="col-lg-4">
+      <div class="p-4 bg-white rounded-4 border-0 shadow-sm">
+        <h4 class="mb-4 fw-bold" [ngClass]="isEditing ? 'text-warning' : 'text-dark'">
+          {{ isEditing ? 'Editar Proveedor' : 'Nuevo Proveedor' }}
+        </h4>
+        <form (ngSubmit)="saveProveedor()">
+          <div class="form-floating mb-3">
+            <input type="text" class="form-control bg-light border-0" id="nombreInput" name="nombre" [(ngModel)]="currentProveedor.nombre" placeholder="Nombre" required>
+            <label for="nombreInput" class="text-muted">Nombre del Proveedor</label>
+          </div>
+          <div class="form-floating mb-4">
+            <input type="email" class="form-control bg-light border-0" id="correoInput" name="correo" [(ngModel)]="currentProveedor.correo" placeholder="Correo" required>
+            <label for="correoInput" class="text-muted">Correo electrónico</label>
+          </div>
+          <div class="form-check form-switch p-0 d-flex align-items-center justify-content-between mb-4">
+            <label class="form-check-label fw-medium text-secondary" for="activo">¿Proveedor activo?</label>
+            <input class="form-check-input ms-0 fs-5" type="checkbox" id="activo" name="activo" [(ngModel)]="currentProveedor.activo">
+          </div>
+          <div class="row g-2">
+            <div class="col">
+              <button type="submit" class="btn w-100 py-2.5 rounded-3 fw-semibold text-white shadow-sm" [ngClass]="isEditing ? 'btn-warning text-dark' : 'btn-dark'">
+                {{ isEditing ? 'Actualizar' : 'Registrar' }}
+              </button>
+            </div>
+            <div class="col-auto" *ngIf="isEditing">
+              <button type="button" class="btn btn-outline-light text-dark py-2.5 border rounded-3" (click)="resetForm()">
+                Cancelar
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-8">
+      <div *ngIf="loading" class="text-center py-5">
+        <div class="spinner-border text-dark" role="status">
+          <span class="visually-hidden">Cargando...</span>
+        </div>
+      </div>
+
+      <div *ngIf="!loading && proveedores.length > 0" class="bg-white rounded-4 shadow-sm overflow-hidden border-0">
+        <div class="table-responsive">
+          <table class="table table-borderless table-align-middle mb-0">
+            <thead>
+              <tr class="border-bottom text-uppercase fs-7 tracking-wider text-muted bg-light">
+                <th class="ps-4 py-3">ID</th>
+                <th class="py-3">Proveedor</th>
+                <th class="py-3">Contacto</th>
+                <th class="py-3">Estado</th>
+                <th class="pe-4 py-3 text-end">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let proveedor of proveedores" class="border-bottom align-middle">
+                <td class="ps-4 text-muted fw-mono">#{{ proveedor.id }}</td>
+                <td class="fw-bold text-dark">{{ proveedor.nombre }}</td>
+                <td>{{ proveedor.correo }}</td>
+                <td>
+                  <span class="badge rounded-pill px-2.5 py-1.5 fs-8" [ngClass]="proveedor.activo ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger'">
+                    • {{ proveedor.activo ? 'Activo' : 'Inactivo' }}
+                  </span>
+                </td>
+                <td class="pe-4 text-end">
+                  <div class="btn-group btn-group-sm rounded-3 overflow-hidden shadow-xs">
+                    <button class="btn btn-light border-end" (click)="editMode(proveedor)" title="Editar">
+                      Editar
+                    </button>
+                    <button class="btn btn-light text-danger" (click)="deleteProveedor(proveedor.id)" title="Eliminar">
+                      Borrar
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div *ngIf="!loading && proveedores.length === 0" class="text-center py-5 bg-white rounded-4 shadow-sm border-0">
+        <div class="p-4">
+          <p class="text-muted mb-0">No se encontraron proveedores en la base de datos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
