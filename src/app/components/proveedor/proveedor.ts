@@ -39,7 +39,7 @@ export class Proveedor implements OnInit {
     });
   }
 
-  saveProveedor(): void {
+  guardarProveedor(): void {
     if (!this.currentProveedor.nombre.trim() || !this.currentProveedor.correo.trim()) {
       this.errorMessage = 'Todos los campos son obligatorios.';
       return;
@@ -50,7 +50,7 @@ export class Proveedor implements OnInit {
         next: () => {
           this.successMessage = 'Proveedor actualizado correctamente.';
           this.obtenerProveedores();
-          this.resetForm();
+          this.limpiarFormulario();
         },
         error: () => this.errorMessage = 'No se pudo actualizar el proveedor.'
       });
@@ -59,19 +59,19 @@ export class Proveedor implements OnInit {
         next: () => {
           this.successMessage = 'Proveedor registrado correctamente.';
           this.obtenerProveedores();
-          this.resetForm();
+          this.limpiarFormulario();
         },
         error: () => this.errorMessage = 'No se pudo registrar el proveedor.'
       });
     }
   }
 
-  editMode(proveedor: ProveedorModel): void {
+  actualizarProveedor(proveedor: ProveedorModel): void {
     this.currentProveedor = { ...proveedor };
     this.isEditing = true;
   }
 
-  deleteProveedor(id: number): void {
+  eliminarProveedor(id: number): void {
     if (!confirm('¿Desea eliminar este proveedor?')) return;
 
     this.proveedorService.eliminar(id).subscribe({
@@ -79,11 +79,11 @@ export class Proveedor implements OnInit {
         this.successMessage = 'Proveedor eliminado correctamente.';
         this.obtenerProveedores();
       },
-      error: () => this.errorMessage = 'No se pudo eliminar the proveedor.'
+      error: () => this.errorMessage = 'No se pudo eliminar el proveedor.'
     });
   }
 
-  resetForm(): void {
+  limpiarFormulario(): void {
     this.currentProveedor = { id: 0, nombre: '', correo: '', activo: true };
     this.isEditing = false;
   }

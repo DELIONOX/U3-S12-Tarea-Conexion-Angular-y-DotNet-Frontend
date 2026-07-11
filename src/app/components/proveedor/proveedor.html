@@ -29,7 +29,7 @@
         <h4 class="mb-4 fw-bold" [ngClass]="isEditing ? 'text-warning' : 'text-dark'">
           {{ isEditing ? 'Editar Proveedor' : 'Nuevo Proveedor' }}
         </h4>
-        <form (ngSubmit)="saveProveedor()">
+        <form (ngSubmit)="guardarProveedor()">
           <div class="form-floating mb-3">
             <input type="text" class="form-control bg-light border-0" id="nombreInput" name="nombre" [(ngModel)]="currentProveedor.nombre" placeholder="Nombre" required>
             <label for="nombreInput" class="text-muted">Nombre del Proveedor</label>
@@ -49,7 +49,7 @@
               </button>
             </div>
             <div class="col-auto" *ngIf="isEditing">
-              <button type="button" class="btn btn-outline-light text-dark py-2.5 border rounded-3" (click)="resetForm()">
+              <button type="button" class="btn btn-outline-light text-dark py-2.5 border rounded-3" (click)="limpiarFormulario()">
                 Cancelar
               </button>
             </div>
@@ -89,10 +89,10 @@
                 </td>
                 <td class="pe-4 text-end">
                   <div class="btn-group btn-group-sm rounded-3 overflow-hidden shadow-xs">
-                    <button class="btn btn-light border-end" (click)="editMode(proveedor)" title="Editar">
+                    <button class="btn btn-light border-end" (click)="actualizarProveedor(proveedor)" title="Editar">
                       Editar
                     </button>
-                    <button class="btn btn-light text-danger" (click)="deleteProveedor(proveedor.id)" title="Eliminar">
+                    <button class="btn btn-light text-danger" (click)="eliminarProveedor(proveedor.id)" title="Eliminar">
                       Borrar
                     </button>
                   </div>
